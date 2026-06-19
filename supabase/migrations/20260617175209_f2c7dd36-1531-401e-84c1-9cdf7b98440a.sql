@@ -1,0 +1,1 @@
+ALTER TABLE public.booking_requests ADD COLUMN contact_method TEXT NOT NULL DEFAULT 'phone';

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BASE_URL is intentionally relative; will be resolved against the live host. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>/services/oil-change</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/services/tire-service</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/services/brake-service</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/services/air-filter</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/services/battery-service</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/services/fluid-flushes</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
