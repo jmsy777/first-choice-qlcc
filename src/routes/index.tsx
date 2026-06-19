@@ -83,6 +83,18 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [selectedService, setSelectedService] = useState("");
+
+  // Smooth-scroll to the booking form, optionally pre-selecting a service.
+  const goToBooking = (service?: string) => {
+    setMenuOpen(false);
+    if (service) setSelectedService(service);
+    const el = document.querySelector("#book");
+    if (el) {
+      const top = (el as HTMLElement).offsetTop - 100;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -261,6 +273,19 @@ function Index() {
           <a href="#book" onClick={(e) => handleAnchor(e, "#book")} className="fc-cta-button">
             Book Service Now
           </a>
+          <div className="fc-hero-chips" aria-label="Quick book a service">
+            {SERVICES.slice(0, 6).map((s) => (
+              <button
+                key={s.slug}
+                type="button"
+                className="fc-hero-chip"
+                onClick={() => goToBooking(s.title)}
+              >
+                <ServiceIcon slug={s.slug} size={16} />
+                <span>{s.title}</span>
+              </button>
+            ))}
+          </div>
         </div>
         <div className="fc-hero-bottom-accent" />
       </section>
@@ -376,7 +401,7 @@ function Index() {
             Fill this out and we'll call you back to confirm a time. Need it today?
             Call <a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>.
           </p>
-          <BookingForm />
+          <BookingForm defaultService={selectedService} />
         </div>
       </section>
 
@@ -483,10 +508,16 @@ function Index() {
   );
 }
 
-function BookingForm() {
+function BookingForm({ defaultService = "" }: { defaultService?: string }) {
   const submit = useServerFn(submitBookingRequest);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [service, setService] = useState(defaultService);
+
+  // Sync when a service is picked elsewhere on the page (hero chips, etc.).
+  useEffect(() => {
+    if (defaultService) setService(defaultService);
+  }, [defaultService]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -515,6 +546,7 @@ function BookingForm() {
       setDone(true);
       toast.success("Request sent! We'll call you back shortly.");
       (e.target as HTMLFormElement).reset();
+      setService("");
     } catch (err) {
       console.error(err);
       toast.error("Couldn't submit. Please call 754-260-5807.");
@@ -569,7 +601,12 @@ function BookingForm() {
       <div className="fc-book-row">
         <label className="fc-book-field">
           <span>Service *</span>
-          <select name="service" required defaultValue="">
+          <select
+            name="service"
+            required
+            value={service}
+            onChange={(e) => setService(e.target.value)}
+          >
             <option value="" disabled>Select a service…</option>
             {SERVICES.map((s) => (
               <option key={s.slug} value={s.title}>{s.title}</option>

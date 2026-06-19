@@ -206,6 +206,18 @@ html { scroll-padding-top: 120px; }
 @keyframes fcPulse { 0%,100%{box-shadow:0 6px 20px rgba(255,31,38,0.4), 0 0 0 0 rgba(255,31,38,0.6);} 50%{box-shadow:0 6px 20px rgba(255,31,38,0.4), 0 0 0 12px rgba(255,31,38,0);} }
 .fc-cta-button:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(255,31,38,0.55), inset 0 1px 0 rgba(255,255,255,0.25); }
 
+/* ============ Hero quick-book service chips ============ */
+.fc-hero-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:0.6rem; margin-top:2rem; max-width:680px; opacity:0; animation: fcFadeIn 0.8s var(--ease) 1.6s forwards; }
+.fc-hero-chip { display:inline-flex; align-items:center; gap:0.45rem; padding:0.55rem 1.05rem; font-family:inherit; font-size:0.82rem; font-weight:600; letter-spacing:0.03em; color:#E8EDF4; text-transform:uppercase; cursor:pointer; background: rgba(255,255,255,0.04); border:1px solid rgba(196,30,58,0.4); border-radius:999px; backdrop-filter: blur(8px); transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease); }
+.fc-hero-chip svg { color: var(--red); transition: color 0.25s var(--ease); flex-shrink:0; }
+.fc-hero-chip:hover { transform: translateY(-2px); background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%); border-color: var(--red); color: var(--white); box-shadow: 0 8px 22px rgba(196,30,58,0.45); }
+.fc-hero-chip:hover svg { color: var(--white); }
+.fc-hero-chip:focus-visible { outline:none; box-shadow: 0 0 0 3px rgba(196,30,58,0.4); }
+@media (max-width: 640px) {
+  .fc-hero-chips { gap:0.45rem; margin-top:1.5rem; }
+  .fc-hero-chip { padding:0.5rem 0.85rem; font-size:0.72rem; }
+}
+
 .fc-trust-bar { background: linear-gradient(180deg, #0B0F14 0%, #070A0E 100%); padding:2rem 2rem 2.5rem; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:1.5rem; max-width:1200px; margin:-1.5rem auto 0; text-align:center; position:relative; z-index:10; border-top:2px solid var(--red); border-bottom:2px solid var(--red); box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px rgba(196,30,58,0.12); }
 .fc-trust-item { animation: fcFadeIn 0.8s var(--ease) 1.6s forwards; opacity:0; }
 .fc-trust-number { font-size: clamp(1.75rem, 4vw, 2.75rem); color:var(--red); margin-bottom:0.5rem; font-weight:700; text-shadow: 0 0 20px rgba(255,31,38,0.4); white-space: nowrap; }
